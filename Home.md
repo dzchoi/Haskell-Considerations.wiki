@@ -19,12 +19,15 @@
   - Evaluation might be omitted; if Haskell already knows the result from previous run of the same evaluation Haskell may reuse it.
   - Evaluation might be done by looking up a table; e.g., referencing trigonometric tables for sine and cosine functions.
   - Evaluation does not have a specific order (and might be done even concurrently), unless the case has a predefined rule such as precedence or associativity or the case involves a natural order like a function result being used as an argument for another function.
-  - Evaluation is done lazily, that is, done only if it is needed.
+  - Evaluation is done lazily only if it is necessary, that is, only if it is triggered.
 
 - Execution: IO actions are evaluated and then executed at runtime
   - IO actions as well as other values can be created(returned) by the evaluation, but only IO actions are executed at runtime (automatically when the IO actions are returned by `main` and by nothing else.)
   - The `main` should be defined of type `main :: IO ()`.
-  - There are other functions that generates IO actions on evaluation, e.g.,
+  - There are other functions that generate IO actions on evaluation, e.g.,
     - `putStrLn :: String -> IO ()`
     - `getLine :: IO String`
-  - Execution is forced by the runtime, so it is the fundamental trigger to the evaluations, which will not be done unless triggered.
+  - Execution is forced by the runtime, so it is the fundamental trigger to evaluations, which will not be done unless triggered.
+
+###Bottem (⊥)
+- __def: `undefined = undefined :: a`

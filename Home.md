@@ -30,4 +30,6 @@
   - Execution is forced by the runtime, so it is the fundamental trigger to evaluations, which will not be done unless triggered.
 
 ###Bottem (⊥)
-- __def: `undefined = undefined :: a`
+- _def_: `undefined = undefined :: a`
+- an object(expression) that leads to a runtime error when evaluated
+- It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.

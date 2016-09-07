@@ -27,4 +27,4 @@
   - There are other functions that generates IO actions on evaluation, e.g.,
     - `putStrLn :: String -> IO ()`
     - `getLine :: IO String`
-  - Execution is forced by the runtime, so it is the fundamental trigger to the evaluations, which will not be done only when triggered.
+  - Execution is forced by the runtime, so it is the fundamental trigger to the evaluations, which will not be done unless triggered.

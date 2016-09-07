@@ -23,4 +23,4 @@
 - Execution: IO actions are evaluated and then executed at runtime
   - Execution is done only on the evaluated result of `main`, nowhere else.
   - The `main` should be defined of type `main :: IO ()`.
-  - There are other functions that generates IO actions, e.g., `putStrLn :: String -> IO ()`.
+  - There are other functions that generates IO actions on evaluation, e.g., `putStrLn :: String -> IO ()`.

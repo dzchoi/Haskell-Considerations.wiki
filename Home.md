@@ -20,6 +20,7 @@
   - Evaluation might be omitted; if Haskell already knows the result from previous run of the same evaluation Haskell may reuse it.
   - Evaluation might be done by looking up a table; e.g., referencing trigonometric tables for sine and cosine functions.
   - Evaluation does not have a specific order and might be done even concurrently, unless the case has a predefined rule such as precedence or associativity or the case involves a function result being used as an argument for another function.
+
 - Execution: IO actions are evaluated and then executed at runtime
   - IO actions as well as other values can be created(returned) by the evaluation, but only IO actions are executed at runtime (automatically when the IO actions are returned by `main` and by nothing else.)
   - The `main` should be defined of type `main :: IO ()`.

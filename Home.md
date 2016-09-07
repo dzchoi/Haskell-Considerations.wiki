@@ -1,10 +1,9 @@
 ###Why function application is left-associative
 
-In a sense, Haskell is similar to the FORTH language: all 'words' are executed in the order of presence (left-to-right), but they may be:
-
-just a value (if it stands alone) or
-a single-argument function (if it is accompanied by another word) that consumes(takes) the next word as its argument unevaluated.
-If a right-associative function application is needed, we can use the lowest precedence and left-binding operator, $, which can be well regarded as a left parenthesis and we can also assume the corresponding right parenthesis being all the way down at the end of the line. So,
+- In a sense, Haskell is similar to the FORTH language: all 'words' are executed in the order of presence (left-to-right), but they may be:
+  - just a value (if it stands alone) or
+  - a single-argument function (if it is accompanied by another word) that consumes(takes) the next word as its argument unevaluated.
+- If a right-associative function application is needed, we can use the lowest precedence and left-binding operator, $, which can be well regarded as a left parenthesis and we can also assume the corresponding right parenthesis being all the way down at the end of the line. So,
 
 f a b is interpreted as (f a) b, and
 f $ a b is interpreted as f (a b).

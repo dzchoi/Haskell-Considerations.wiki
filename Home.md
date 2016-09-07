@@ -10,8 +10,8 @@
   - `f $ a b` is interpreted as `f (a b)`.
 
 ### Haskell vs Lambda Calculus
-- Lambda calculus is not a practical language, although it can be simulated under a computer. Lambda calculus is more abstract than Haskell. Everything in lambda calculus is defined as a function (e.g., the number `0` is defined to be the identity function.)
-- That said, there is some heritage in Haskell from lambda caculus, the lazy evaluation. Function application is a matter of parameters substitution rather than evaluation. So, functions in Haskell can be thought as smart macros as in typical imperative languages. That means a function call in Haskell does not trigger the function evaluation and it is just a macro-expansion. That is why the evaluation in Haskell is called `lazy` (on demand) as opposed to the strict evaluation.
+- Lambda calculus is not a practical language, although it can be simulated under a computer. Lambda calculus is more abstract than Haskell. Everything in lambda calculus is defined as a function (e.g., the number `0` is a synonym for the identity function.)
+- That said, there is some heritage in Haskell from lambda caculus, the lazy evaluation. Function application is a matter of parameters substitution rather than evaluation. So, functions in Haskell can be thought as smart macros as in typical imperative languages. That means a function call in Haskell does not trigger the function evaluation and it is just a macro-expansion. That is why the evaluation in Haskell is called **lazy** (on-demand) as opposed to the strict evaluation.
 
 ### Evaluation and execution differ in Haskell
 - Evaluation: a look-up of a value or a function application
@@ -31,5 +31,5 @@
 
 ###Bottem (⊥)
 - _def_: `undefined = undefined :: a`
-- an object(expression) that leads to a runtime error when evaluated
+- an object(expression) that leads to a runtime error when **evaluated**
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.

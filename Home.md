@@ -14,20 +14,21 @@
 - That said, there is some heritage in Haskell from lambda caculus, the lazy evaluation. Function application is a matter of parameters substitution rather than evaluation. So, functions in Haskell can be thought as smart macros as in typical imperative languages. That means a function call in Haskell does not trigger the function evaluation and it is just a macro-expansion. That is why the evaluation in Haskell is called **lazy** (on-demand) as opposed to the strict evaluation.
 
 ### Evaluation and execution differ in Haskell
-- Evaluation: a look-up of a value or a function application
+- **Evaluation**: a look-up of a value or a function application
   - Evaluation cannot be controlled by a user, but entirely depends on the Haskell compiler.
   - Evaluation might be omitted; if Haskell already knows the result from previous run of the same evaluation Haskell may reuse it.
   - Evaluation might be done by looking up a table; e.g., referencing trigonometric tables for sine and cosine functions.
   - Evaluation does not have a specific order (and might be done even concurrently), unless the case has a predefined rule such as precedence or associativity or the case involves a natural order like a function result being used as an argument for another function.
   - Evaluation is done lazily only if it is necessary, that is, only if it is triggered.
 
-- Execution: IO actions are evaluated and then executed at runtime
+- **Execution**: (monadic) **IO actions** are evaluated and then executed at runtime
   - IO actions as well as other values can be created(returned) by the evaluation, but only IO actions are executed at runtime (automatically when the IO actions are returned by `main` and by nothing else.)
-  - The `main` should be defined of type `main :: IO ()`.
+  - The `main` should be defined of type `main :: IO t`.
   - There are other functions that generate IO actions on evaluation, e.g.,
     - `putStrLn :: String -> IO ()`
     - `getLine :: IO String`
   - Execution is forced by the runtime, so it is the fundamental trigger to evaluations, which will not be done unless triggered.
+  - In Haskell, we can't create an IO action from scratch, no matter how hard we try. Also, we can't execute an IO action inside the program. For that we have to return it from `main`. So an IO action is truly indescribable.
 
 ###Bottem (⊥)
 - _def_: `undefined = undefined :: a`

@@ -37,6 +37,6 @@
 
 ###Virtue of the lazy evaluation. Haskell allows:
 - short-circuit evaluation for free
-- infinite lists (as streams)
+- handling of infinite lists (as streams)
 - no forward declarations needed
 - non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` computes the intermediate `1 : 2 : 3 : []` by the programmer, while `take` computes it internally by Haskell.

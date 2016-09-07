@@ -21,7 +21,7 @@
   - Evaluation might be done by looking up a table; e.g., referencing trigonometric tables for sine and cosine functions.
   - Evaluation does not have a specific order and might be done even concurrently, unless the case has a predefined rule such as precedence or associativity or the case involves a function result being used as an argument for another function.
 - Execution: IO actions are evaluated and then executed at runtime
-  - Execution is done only on the evaluated result of `main`, nowhere else.
+  - IO actions as well as other values can be created(returned) by the evaluation, but only IO actions are executed at runtime (automatically when the IO actions are returned by `main` and by nothing else.)
   - The `main` should be defined of type `main :: IO ()`.
   - There are other functions that generates IO actions on evaluation, e.g.,
     - `putStrLn :: String -> IO ()`

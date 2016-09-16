@@ -47,9 +47,9 @@
 
 ###Polymorphism
 ```
-double x = x + x -- polymorphic based on the multiple instances (type class)
+double x = x + x -- polymorphism based on the multiple instances (template-defined functions in C++)
 double 9 -- 18
 double 8.3 -- 16.6
 
-cdr (_:as) = as -- polymorphic based on type parameter (?)
+cdr (_:as) = as -- polymorphism based on type parameters (generic polymorphism?)
 ```

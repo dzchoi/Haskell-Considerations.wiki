@@ -51,5 +51,6 @@
 - However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a statically typed language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.
 ```
 test x y = read x + y -- read x is still ambiguous now
-main = print $ test "2" (3 :: Float) -- we now inform the compiler the type of read x as Float
+main = print $ test "2" (3 :: Float) -- we now inform the compiler
+                                     -- the type of read x as Float
 ```

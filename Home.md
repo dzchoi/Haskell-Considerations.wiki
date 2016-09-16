@@ -36,7 +36,7 @@
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.
 
 ###Virtue of the lazy evaluation. Haskell allows:
-- short-circuit evaluation for free (although short-circuit evaluation is meaningless in Haskell since there is no actual difference whether both sides are evaluated or only left side is evaluated)
+- short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `if y /= 0 then Just (x / y) else Nothing`.)
 - handling of infinite lists (as streams)
 - no forward declarations needed
 - non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined, strictly evaluated and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` stores (and updates) the intermediate `1 : 2 : 3 : []` in an argument on the stack, while `take` stores (and updates) it in the chunk managed by Haskell internally.

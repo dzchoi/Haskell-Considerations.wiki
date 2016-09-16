@@ -54,4 +54,6 @@ double 8.3 -- 16.6
 
 cdr :: [a] -> [a]
 cdr (_:as) = as -- based on type parameters (generic polymorphism?)
+
+read :: Read a => String -> a -- return type polymorphism?
 ```

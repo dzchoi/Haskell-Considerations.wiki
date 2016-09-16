@@ -43,4 +43,4 @@
 
 ###Functions with no parameters
 - No such a thing in Haskell! Every function should have a parameter.
-- Haskell can define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it is nothing but a named constant (`f = "hello"`).
+- Haskell can define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it act as nothing but a named constant (`f = "hello"`).

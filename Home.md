@@ -47,9 +47,11 @@
 
 ###Polymorphism
 ```
-double x = x + x -- polymorphism based on the multiple instances (template-defined functions in C++)
+double :: Num a => a -> a
+double x = x + x -- based on the multiple instances (template-defined functions in C++)
 double 9 -- 18
 double 8.3 -- 16.6
 
-cdr (_:as) = as -- polymorphism based on type parameters (generic polymorphism?)
+cdr :: [a] -> [a]
+cdr (_:as) = as -- based on type parameters (generic polymorphism?)
 ```

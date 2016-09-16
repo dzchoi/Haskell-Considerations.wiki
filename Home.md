@@ -47,8 +47,8 @@
 
 ###Polymorphism
 - There are two kinds of polymorphism in Haskell, the parametric polymorphism and the ad-hoc polymorphism (see https://wiki.haskell.org/Polymorphism). However, this distinction is only for when defining functions, not when calling functions.
-- For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is using the ad-hoc polymorphism. However, no more special consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only argument types of members of `Num` typeclass.
-- However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a statically typed language, it has to know all the types before the code is compiled. That said, do not be confused that these polymorphic functions still can be used for defining other polymorphic functions.
+- For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only argument types of members of `Num` typeclass.
+- However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a statically typed language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.
 ```
 test x y = read x + y -- read x is ambiguous now
 main = print $ test "2" (3 :: Float) -- we now inform the compiler the type of read x as Float

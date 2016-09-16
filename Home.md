@@ -44,3 +44,12 @@
 ###Functions with no parameters
 - No such a thing in Haskell! Every function should have a parameter.
 - Haskell can define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it act as nothing but a named constant (`f = "hello"`).
+
+###Polymorphism
+```
+double x = x + x -- polymorphic based on the multiple instances (type class)
+double 9 -- 18
+double 8.3 -- 16.6
+
+cdr (_:as) = as -- polymorphic based on type parameter (?)
+```

@@ -56,4 +56,6 @@ cdr :: [a] -> [a]
 cdr (_:as) = as -- based on type parameters (generic polymorphism?)
 
 read :: Read a => String -> a -- return type polymorphism?
+
+test x = read x + read x -- :: Int -> Int implicitly (why?)
 ```

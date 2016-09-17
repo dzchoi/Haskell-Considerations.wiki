@@ -45,7 +45,7 @@
 - No such a thing in Haskell! Every function should have a parameter.
 - Haskell can define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it act as nothing but a named constant (`f = "hello"`).
 
-###Polymorphism
+###Polymorphism vs static typing
 - There are two kinds of polymorphism in Haskell, the parametric polymorphism and the ad-hoc polymorphism (see https://wiki.haskell.org/Polymorphism). However, this distinction is only for when defining functions, not when calling functions.
 - For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only argument types of members of `Num` typeclass.
 - However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a `statically typed` language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.

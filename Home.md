@@ -56,3 +56,6 @@ main = do
     print $ test 2 (3 :: Integer)  -- will output Integer
     print $ test 2 3.1             -- will output Double
 ```
+
+###Seemingly weak typing
+- Haskell seems to have an implicit type conversion such as `1 + 2.1` is allowed.

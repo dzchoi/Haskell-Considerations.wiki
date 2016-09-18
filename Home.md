@@ -36,7 +36,7 @@
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.
 
 ###Virtue of the lazy evaluation. Haskell allows:
-- short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `min' ls = if null ls then 0 else min (head ls) (min' (tail ls))`.)
+- short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `singleton ls = not (null ls) && null (tail ls)`.)
 - handling of infinite lists (as streams)
 - no forward declarations needed
 - non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined, strictly evaluated and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` stores (and updates) the intermediate `1 : 2 : 3 : []` in an argument on the stack, while `take` stores (and updates) it in the chunk managed by Haskell internally.
@@ -47,7 +47,7 @@
 
 ###Polymorphism vs static typing
 - There are two kinds of polymorphism in Haskell, the parametric polymorphism and the ad-hoc polymorphism (see https://wiki.haskell.org/Polymorphism). However, this distinction is only for when defining functions, not when calling functions.
-- For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only argument types of members of `Num` typeclass.
+- For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only arguments of the types in `Num` typeclass.
 - However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a `statically typed` language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.
 ```
 test x y = fromIntegral x + y -- y may be of any type in Num typeclass
@@ -58,4 +58,6 @@ main = do
 ```
 
 ###Seemingly weak typing
-- Haskell seems to have an implicit type conversion such as `1 + 2.1` is allowed.
+- Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.
+- But, it's not; `(1 :: Int) + 2.1` would lead to a compile-time error.
+- This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the default type assigner for `Num a` before compile. (?)

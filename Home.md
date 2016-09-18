@@ -60,4 +60,4 @@ main = do
 ###Seemingly weak typing
 - Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.
 - But, it's not; `(1 :: Int) + 2.1` would lead to a compile-time error.
-- This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the default type assigner for `Num a` before compile. (?)
+- This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the default type setter for numbers before compile. (?)

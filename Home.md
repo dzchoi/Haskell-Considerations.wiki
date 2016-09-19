@@ -95,3 +95,26 @@ let
     fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
 in
     y             {- y == 2 -}
+
+###Fibonacci sequence
+```
+-- naive
+fib1 0 = 0
+fib1 1 = 1
+fib1 n = fib1 (n-2) + fib1 (n-1)
+
+-- using memoization
+{-# LANGUAGE PatternGuards #-}
+fib2' 1 = (0, 1)
+fib2' n | (m, n) <- fib2' (n-1) = (n, m+n)
+fib2 = snd . fib2'
+
+-- using memoization
+{-# LANGUAGE ViewPatterns -#}
+fib3' 1 = (0, 1)
+fib3' (fib3' . pred -> (m, n)) = (n, m+n)
+fib3 = snd. fib3'
+
+-- as an infinite list
+fib4 = 0 : 1 : [ x+y | x <- fib4, y <- tail fib4 ]
+fib5 @ (_ : fib5') = 0 : 1 : [ x+y | x <- fib5, y <- fib5' ]

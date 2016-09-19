@@ -61,3 +61,16 @@ main = do
 - Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.
 - But, it's not; `(1 :: Int) + 2.1` would lead to a compile-time error.
 - This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the default type setter for numbers before compile. (?)
+
+###Point of declaration in ML vs Haskell
+- The point of declaration for a name in ML is after its complete declaration.
+```
+(* in ML *)
+let
+   val x = 1
+   val x = x + 1 -- the second x refers to the x in the above line, not in this line
+in
+   x + x
+end
+```
+- 

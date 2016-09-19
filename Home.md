@@ -116,7 +116,7 @@ fib3' (fib3' . pred -> (m, n)) = (n, m+n)
 fib3 = snd . fib3'
 
 -- as an infinite list
-fib4 = 0 : 1 : [ x+y | x <- fib4, y <- tail fib4 ]
+fib4 = 0 : 1 : [ x+y | (x, y) <- zip fib4 (tail fib4) ]
 
-fib5 @ (_ : fib5') = 0 : 1 : [ x+y | x <- fib5, y <- fib5' ]
+fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 ```

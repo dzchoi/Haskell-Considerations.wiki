@@ -65,7 +65,7 @@ main = do
 ###No serial or parallel bindings in `let` unlike ML
 - ML distinguishes serial bindings and parallel bindings in `let`.
 ```
-(* in SML/NJ *)
+(* In SML/NJ *)
 
 let (* serial bindings *)
     val x = 1
@@ -84,10 +84,13 @@ end
 ```
 - In Haskell, order of declarations does not matter and bindings occur lazily.
 ```
+{- In Haskell -}
+
 let
     y = x + 1     {- y == 2 -}
     x = 1
-    -- x = x + 1  {- Error: x cannot be defined again -}
-    z = z + 1     {- ok but forever to evaluate -}
+    -- x = x + 1  {- Error: the same x cannot be defined again -}
+    z = z + 1     {- It's ok but takes forever to evaluate -}
+    a = 1:a       {- a == [1,1,...] -}
 in
     y             {- y == 2 -}

@@ -91,6 +91,6 @@ let
     x = 1
     -- x = x + 1  {- Error: the same x cannot be defined again -}
     z = z + 1     {- It's ok but takes forever to evaluate -}
-    a = 1:a       {- a == [1,1,...] -}
+    a = 1 : a     {- a == [1,1,...] -}
 in
     y             {- y == 2 -}

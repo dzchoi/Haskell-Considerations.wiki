@@ -94,7 +94,7 @@ let
     a = 1 : a     -- a == [1,1,...]
     fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
 in
-    y             {- y == 2 -}
+    y             -- y == 2
 ```
 
 ###Fibonacci sequence

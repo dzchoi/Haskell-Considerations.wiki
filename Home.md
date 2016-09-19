@@ -87,10 +87,11 @@ end
 {- In Haskell -}
 
 let
-    y = x + 1     {- y == 2 -}
+    y = x + 1     -- y == 2
     x = 1
-    -- x = x + 1  {- Error: the same x cannot be defined again -}
-    z = z + 1     {- It's ok but takes forever to evaluate -}
-    a = 1 : a     {- a == [1,1,...] -}
+    -- x = x + 1  -- Error: the same x cannot be defined again
+    z = z + 1     -- It's ok but takes forever to evaluate
+    a = 1 : a     -- a == [1,1,...]
+    fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
 in
     y             {- y == 2 -}

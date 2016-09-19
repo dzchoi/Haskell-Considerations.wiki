@@ -95,6 +95,7 @@ let
     fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
 in
     y             {- y == 2 -}
+```
 
 ###Fibonacci sequence
 ```
@@ -118,3 +119,4 @@ fib3 = snd. fib3'
 -- as an infinite list
 fib4 = 0 : 1 : [ x+y | x <- fib4, y <- tail fib4 ]
 fib5 @ (_ : fib5') = 0 : 1 : [ x+y | x <- fib5, y <- fib5' ]
+```

@@ -34,6 +34,7 @@
 - _def_: `undefined = undefined :: a`
 - an object(expression) that leads to a runtime error when **evaluated**
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.
+- `error :: String -> a` can also be used as `undefined` with additional error messages printed to the console.
 
 ###Virtue of the lazy evaluation. Haskell allows:
 - short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `singleton ls = not (null ls) && null (tail ls)`.)

@@ -60,17 +60,34 @@ main = do
 ###Seemingly weak typing
 - Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.
 - But, it's not; `(1 :: Int) + 2.1` would lead to a compile-time error.
-- This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the default type setter for numbers before compile. (?)
+- This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the compiler chooses Double for the type of 2.1 and also chooses Double for 1 in accordance with the 2.1. (?)
 
-###Point of declaration in ML vs Haskell
-- The point of declaration for a name in ML is after its complete declaration.
+###No serial or parallel bindings in `let` unlike ML
+- ML distinguishes serial bindings and parallel bindings in `let`.
 ```
-(* in ML *)
-let
-   val x = 1
-   val x = x + 1 -- the second x refers to the x in the above line, not in this line
+(* in SML/NJ *)
+
+let (* serial bindings *)
+    val x = 1
+    val x = x + 1
 in
-   x + x
+    x             (* x = 2 *)
+end;
+
+val x = 1;
+let (* parallel bindings *)
+    val x = x + 1 (* x = 2 *)
+    and y = x + 2 (* y = 3 *)
+in
+    y             (* y = 3 *)
 end
 ```
-- 
+- In Haskell, order of declarations does not matter and bindings occur lazily.
+```
+let
+    y = x + 1     {- y == 2 -}
+    x = 1
+    -- x = x + 1  {- Error: x cannot be defined again -}
+    z = z + 1     {- ok but forever to evaluate -}
+in
+    y             {- y == 2 -}

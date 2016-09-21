@@ -37,6 +37,7 @@
 - `error :: String -> a` can also be used as `undefined` with an error message being printed to the console.
 
 ###Virtue of the lazy evaluation. Haskell allows:
+- optimized iteration; even if we map something over a list several times and filter it several times, it will only pass over the list once.
 - short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `singleton ls = not (null ls) && null (tail ls)`.)
 - handling of infinite lists (as streams)
 - no forward declarations needed

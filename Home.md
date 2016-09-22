@@ -130,3 +130,20 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 ###Functions!
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
 - Functions that generate other functions are the happiest ones among all functions!
+
+###Composition
+- We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.
+- Then, we have `(.) . (.) :: g -> (a -> f) -> a -> g ∘ f`, because
+  - if we let the second `(.)` be of type `:: g -> f -> g ∘ f`, then
+  - we can say the first `(.)` is of type `:: (f -> g ∘ f) -> (a -> f) -> a -> g ∘ f`.
+- Equivalently, `(.) . (.) :: (c -> d) -> (a -> b -> c) -> a -> b -> d`.
+- _def_. (from Data.Composition)
+```
+  (.:) = (.) . (.)         -- (.*) and compose2 are defined to be the same
+  (.::) = (.) . (.) . (.)  -- (.**) and compose3 are defined to be the same
+  ...
+```
+- For example,
+```
+  notElem' = not .* elem
+```

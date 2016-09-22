@@ -131,6 +131,49 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
 - Functions that generate other functions are the happiest ones among all functions!
 
+###Repeated composition of `(.)`
+- Let's define o = o1 = (.), o2 = (.) (.), o3 = (.) (.) (.), ...
+- Then we have the following rules,
+  - [o0] `a b c == (a b) c`
+  - [o1] `a (b c) == o a b c`
+  - [o2] `a b (c d) == o2 a b c d`  
+         a b (c d)  
+         == o (a b) c d  (by rule [o1])  
+         == o o a b c d  (by rule [o1])
+  - [o3] `a (b c d) == o3 a b c d`  
+         a (b c d)  
+         == o a (b c) d  (by rule [o1])  
+         == o o o a b c d  (by rule [o2])
+  - [o4] `a b c (d e) == o4 a b c d e`  
+         a b c (d e)  
+         == (a b) c (d e)  
+         == o o (a b) c d e  (by rule [o2])  
+         == o o o o a b c d e  (by rule [o2])  
+  - [o5] `a (b (c d)) == o5 a b c d`  
+         a (b (c d))  
+         == o a b (c d)  (by rule [o1])  
+         == o4 o a b c d  (by rule [o4])
+  - [o6] `a (b c) (d e) == o6 a b c d e`  
+         a (b c) (d e)  
+         == o o a (b c) d e  (by rule [o2])  
+         == o4 o o a b c d e  (by rule [o4])
+  - [o7] `a b (c d e) == o7 a b c d e`  
+         a b (c d e)  
+         == (a b) (c d e)  
+         == o o o (a b) c d e  (by rule [o3])  
+         == o4 o o o a b c d e  (by rule [o4])
+  - [o8] `a (b c d e) == o8 a b c d e`  
+         a (b c d e)  
+         == a ((b c d) e)  
+         == o a (b c d) e  (by rule [o1])  
+         == o7 o a b c d e  (by rule [o7])
+  - [o9] `a b c d (e f) == o9 a b c d e f`  
+         a b c d (e f)  
+         == (a b c d) (e f)  
+         == o (a b c d) e f  (by rule [o1])  
+         == o8 o a b c d e f  (by rule [o8])
+  - [o10] `o10 == o6`, that is, `oN == o(N-4) if N >= 10`
+
 ###Compositions of unary function and binary function
 - We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.
 - Then, we have `(.) . (.) :: g -> (a -> f) -> a -> g ∘ f`, because

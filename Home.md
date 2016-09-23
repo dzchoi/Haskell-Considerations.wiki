@@ -242,5 +242,5 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 ```
   notElem' = not .: elem
   nand = not .: (&&)
-  minus = o3 flip o o (+) negate --or (flip . o2) (+) negate, which is \x y -> x + (negate y)
+  minus = (+) `fxgy` negate where fxgy = o flip o2
 ```

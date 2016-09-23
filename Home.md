@@ -131,7 +131,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
 - Functions that generate other functions are the happiest ones among all functions!
 
-###Repeated compositions of `(.)`
+###Repeated applications of `(.)`
 - Let's define o = o1 = (.), o2 = (.) (.), o3 = (.) (.) (.), ...
 - Then, we have the following rules,
   - **[o0]** `a b c == (a b) c`

@@ -196,10 +196,11 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - `a o o /= a o2` (`a o2 == a (o o) /= a o o`)
   - `o . a == o2 a` (e.g., `o . (o . o) == o . o3 == o2 o3 == o8` by rules [o7] and [o10])
   - `o o2 == o4` (by rule [o1])
-  - `o o3 == o7` (by rule [o7])
+  - `o o3 == o7` (by rule [o3])
   - `o o4 == o9` (by rules [o8] and [o10])
   - `o2 o2 == o6` (by rules [o2])
   - `o2 o3 == o8` (by rules [o7] and [o10])
+  - `o3 o2 == o9` (by rule [o4])
 
 ###Compositions of unary function and binary function
 - Let f be a unary function, g be a binary function, and `dup f x = f x x`.

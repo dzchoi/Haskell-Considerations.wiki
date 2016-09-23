@@ -182,9 +182,6 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
          == o4 o o o o o o a b c d e  (by rule [o4])  
          == o10 a b c d e
   - The other forms of expressions are not expressed with the prefix of pure oN.  
-         a b c d (e f)  
-         == o4 (a b) c d e f  (by rule o4)  
-         == o o4 a b c d e f  (by rule o1)  
          a b c (d e f)  
          == o7 (a b) c d e f  (by rule o7)  
          == o o7 a b c d e f  (by rule o1)
@@ -205,6 +202,9 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - `o4 o2 == o7`  (using `o o2 == o4` for the above)
   - `o (o o2) == o9` (by rule [o5])
   - `o2 o4 == o o9 o (by experiment) == o o9 o o o o (by rule [o7]) == o o8 o o o o o o (by rule [o8])`
+  - `o o5 == o9 o2`
+  - `o o6 == o4 o4 == o o9 o2`
+  - `o2 o8 == o o8 o`
 
 ###Compositions of unary function and binary function
 - Let f be a binary function, and g and h be unary functions.

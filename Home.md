@@ -131,75 +131,108 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
 - Functions that generate other functions are the happiest ones among all functions!
 
-###Repeated composition of `(.)`
+###Repeated compositions of `(.)`
 - Let's define o = o1 = (.), o2 = (.) (.), o3 = (.) (.) (.), ...
-- Then we have the following rules,
-  - [o0] `a b c == (a b) c`
-  - [o1] `a (b c) == o a b c`
-  - [o2] `a b (c d) == o2 a b c d`  
+- Then, we have the following rules,
+  - **[o0]** `a b c == (a b) c`
+  - **[o1]** `a (b c) == o a b c`
+  - **[o2]** `a b (c d) == o2 a b c d`  
          a b (c d)  
          == o (a b) c d  (by rule [o1])  
          == o o a b c d  (by rule [o1])
-  - [o3] `a (b c d) == o3 a b c d`  
+  - **[o3]** `a (b c d) == o3 a b c d`  
          a (b c d)  
          == o a (b c) d  (by rule [o1])  
          == o o o a b c d  (by rule [o2])
-  - [o4] `a b c (d e) == o4 a b c d e`  
+  - **[o4]** `a b c (d e) == o4 a b c d e`  
          a b c (d e)  
          == (a b) c (d e)  
          == o o (a b) c d e  (by rule [o2])  
          == o o o o a b c d e  (by rule [o2])  
-  - [o5] `a (b (c d)) == o5 a b c d`  
+  - **[o5]** `a (b (c d)) == o5 a b c d`  
          a (b (c d))  
          == o a b (c d)  (by rule [o1])  
          == o4 o a b c d  (by rule [o4])
-  - [o6] `a (b c) (d e) == o6 a b c d e`  
+  - **[o6]** `a (b c) (d e) == o6 a b c d e`  
          a (b c) (d e)  
          == o o a (b c) d e  (by rule [o2])  
          == o4 o o a b c d e  (by rule [o4])
-  - [o7] `a b (c d e) == o7 a b c d e`  
+  - **[o7]** `a b (c d e) == o7 a b c d e`  
          a b (c d e)  
          == (a b) (c d e)  
          == o o o (a b) c d e  (by rule [o3])  
          == o4 o o o a b c d e  (by rule [o4])
-  - [o8] `a (b c d e) == o8 a b c d e`  
+  - **[o8]** `a (b c d e) == o8 a b c d e`  
          a (b c d e)  
          == a ((b c d) e)  
          == o a (b c d) e  (by rule [o1])  
          == o7 o a b c d e  (by rule [o7])
-  - [o9] `a b c d (e f) == o9 a b c d e f`  
+  - **[o9]** `a b c d (e f) == o9 a b c d e f`  
          a b c d (e f)  
          == (a b c d) (e f)  
          == o (a b c d) e f  (by rule [o1])  
          == o8 o a b c d e f  (by rule [o8])
-  - [o10] `o10 == o6`, that is, `oN == o(N-4) if N >= 10`
+  - **[o10]** `o10 == o6`, that is, `oN == o(N-4) if N >= 10`  
+         a (b c) (d e) == o6 a b c d e  (by rule [o6])  
+         == o a b c (d e)  (by rule [o1])  
+         == (o a b) c (d e)  
+         == o o (o a b) c d e  (by rule [o2])  
+         == (o o) (o a b) c d e  
+         == o o o (o o) o a b c d e  (by rule [o3])  
+         == o4 o o o o o o a b c d e  (by rule [o4])  
+         == o10 a b c d e
+  - The other forms of expressions are not expressed with the prefix of pure oN.  
+         a b c d (e f)  
+         == o4 (a b) c d e f  (by rule o4)  
+         == o o4 a b c d e f  (by rule o1)  
+         a b c (d e f)  
+         == o7 (a b) c d e f  (by rule o7)  
+         == o o7 a b c d e f  (by rule o1)
+- These rules can be used in writing pointfree definitions.
+- The `o3` is called as `(.:)` and the `o8` is `(.:.)` in `Data.Composition`.
+- Some facts about o-notations:
+  - `o2 o == o3` (`oN o == o(N+1)` in general)
+  - but, `o o2 /= o3` (`o o2 == o4` by rule [o1])
+  - `a o o /= a o2` (`a o2 == a (o o) /= a o o`)
+  - `o . a == o2 a` (e.g., `o . (o . o) == o . o3 == o2 o3 == o8` by rules [o7] and [o10])
+  - `o o2 == o4` (by rule [o1])
+  - `o o3 == o7` (by rule [o7])
+  - `o o4 == o9` (by rules [o8] and [o10])
+  - `o2 o2 == o6` (by rules [o2])
+  - `o2 o3 == o8` (by rules [o7] and [o10])
 
 ###Compositions of unary function and binary function
-- We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.
-- Then, we have `(.) . (.) :: g -> (a -> f) -> a -> g ∘ f`, because
+- Let f be a unary function, g be a binary function, and `dup f x = f x x`.
+  - `gfxy  g f x y = g (f x) y      --or gfxy = o, that is, (.)`
+  - `gxfy  g f x y = g x (f y)      --or gxfy = o flip o2, that is (.) flip ((.) (.))`
+  - `gfxfy g f x y = g (f x) (f y)  --or gfxfy = o8 dup o3 flip o6`
+  - `fgxy  f g x y = f (g x y)      --or fgxy = o3`
+- The above gfxfy comes from:  
+  `g (f x) (f y)`  
+  == `o6 g f x f y               (by rule [o6])`  
+  == `flip (o6 g f) f x y`  
+  == `o3 flip o6 g f f x y       (by rule [o3])`  
+  == `dup (o3 flip o6 g) f x y`  
+  == `o8 dup o3 flip o6 g f x y  (by rule [o8])`
+- We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.  
+  Then, we have `(.).(.) :: g -> (a -> f) -> a -> g ∘ f`, because
   - if we let the second `(.)` be of type `:: g -> f -> g ∘ f`, then
   - we can say the first `(.)` is of type `:: (f -> g ∘ f) -> (a -> f) -> a -> g ∘ f`.
 
-  Equivalently, `(.) . (.) :: (c -> d) -> (a -> b -> c) -> a -> b -> d`.
-- Or, we can deduce from  
+  Equivalently, `(.).(.) :: (c -> d) -> (a -> b -> c) -> a -> b -> d`.
+- Or we can deduce (.).(.) from  
   `g (f x y)`  
-  == `( g . f x ) y`         -- using the definition of (.)  
-  == `( (.) g (f x) ) y`     -- into the prefix form  
-  == `( ((.) g . f) x ) y`  
-  == `( (.) g . f ) x y`     -- function application is left associative  
-  == `( (.) ((.) g) f ) x y` -- into the prefix form  
-  == `( (((.) . (.)) g) f ) x y`  
-  == `((.) . (.)) g f x y`
-
+  == `o g (f x) y    -- using the definition of (.)`  
+  == `(o g) (f x) y  -- function application is left associative`  
+  == `o (o g) f x y  -- using the definition of (.)`  
+  == `o o o g f x y  -- using the definition of (.)`  
+  or we could directly apply the rule [o3] to get the final expression.
 - _def_. (from Data.Composition)
-```
-  (.:) = (.) . (.)         -- (.*) and compose2 are defined to be the same
-    -- == (.) (.) (.)
-  (.::) = (.) . (.) . (.)  -- (.**) and compose3 are defined to be the same
-    -- == (.) (.) (.) (.) (.)
-  ...
-```
-- For example,
+  - `(.:) == (.).(.) == (.) (.) (.) == o3`
+  - `(.:.) == (.).(.:) == o . o3 == o o o3 == o7 o o o o o (by rule [o7]) == o12 == o8 (by rule [o10])`
+  - `(.::) == (.).(.:.) == o . o8 == o2 o8`
+  - ...
+- For example,  
 ```
   notElem' = not .: elem
   nand = not .: (&&)

@@ -145,6 +145,12 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - **[o8]** `a (b c d e) == o8 a b c d e`
   - **[o9]** `a b c d (e f) == o9 a b c d e f`
   - **[o10]** `o10 == o6`, that is, `oN == o(N-4) if N >= 10`
+- We might be attempted to define these oNs in a general form, but only to fail.
+```
+  -- We cannot define as follows since the type cannot be determined.
+  o 1 = (.)
+  o n | n > 1 = (.) $ o (n-1)
+```
 - These rules can be used in writing pointfree definitions.
 - The `o3` is called as `(.:)` and the `o8` is `(.:.)` in `Data.Composition`.
 - Some facts about o-notations:

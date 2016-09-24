@@ -132,59 +132,19 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - Functions that generate other functions are the happiest ones among all functions!
 
 ###Repeated applications of `(.)`
-- Let's define o = o1 = (.), o2 = (.) (.), o3 = (.) (.) (.), ...
-- Then, we have the following rules,
+- Let's define o = o1 = (.), o2 = (.) (.), o3 = (.) (.) (.), ...  
+  Then, we can have the following rules:
   - **[o0]** `a b c == (a b) c`
   - **[o1]** `a (b c) == o a b c`
-  - **[o2]** `a b (c d) == o2 a b c d`  
-         a b (c d)  
-         == o (a b) c d  (by rule [o1])  
-         == o o a b c d  (by rule [o1])
-  - **[o3]** `a (b c d) == o3 a b c d`  
-         a (b c d)  
-         == o a (b c) d  (by rule [o1])  
-         == o o o a b c d  (by rule [o2])
-  - **[o4]** `a b c (d e) == o4 a b c d e`  
-         a b c (d e)  
-         == (a b) c (d e)  
-         == o o (a b) c d e  (by rule [o2])  
-         == o o o o a b c d e  (by rule [o2])  
-  - **[o5]** `a (b (c d)) == o5 a b c d`  
-         a (b (c d))  
-         == o a b (c d)  (by rule [o1])  
-         == o4 o a b c d  (by rule [o4])
-  - **[o6]** `a (b c) (d e) == o6 a b c d e`  
-         a (b c) (d e)  
-         == o o a (b c) d e  (by rule [o2])  
-         == o4 o o a b c d e  (by rule [o4])
-  - **[o7]** `a b (c d e) == o7 a b c d e`  
-         a b (c d e)  
-         == (a b) (c d e)  
-         == o o o (a b) c d e  (by rule [o3])  
-         == o4 o o o a b c d e  (by rule [o4])
-  - **[o8]** `a (b c d e) == o8 a b c d e`  
-         a (b c d e)  
-         == a ((b c d) e)  
-         == o a (b c d) e  (by rule [o1])  
-         == o7 o a b c d e  (by rule [o7])
-  - **[o9]** `a b c d (e f) == o9 a b c d e f`  
-         a b c d (e f)  
-         == (a b c d) (e f)  
-         == o (a b c d) e f  (by rule [o1])  
-         == o8 o a b c d e f  (by rule [o8])
-  - **[o10]** `o10 == o6`, that is, `oN == o(N-4) if N >= 10`  
-         a (b c) (d e) == o6 a b c d e  (by rule [o6])  
-         == o a b c (d e)  (by rule [o1])  
-         == (o a b) c (d e)  
-         == o o (o a b) c d e  (by rule [o2])  
-         == (o o) (o a b) c d e  
-         == o o o (o o) o a b c d e  (by rule [o3])  
-         == o4 o o o o o o a b c d e  (by rule [o4])  
-         == o10 a b c d e
-  - The other forms of expressions are not expressed with the prefix of pure oN.  
-         a b c (d e f)  
-         == o7 (a b) c d e f  (by rule o7)  
-         == o o7 a b c d e f  (by rule o1)
+  - **[o2]** `a b (c d) == o2 a b c d`
+  - **[o3]** `a (b c d) == o3 a b c d`
+  - **[o4]** `a b c (d e) == o4 a b c d e`
+  - **[o5]** `a (b (c d)) == o5 a b c d`
+  - **[o6]** `a (b c) (d e) == o6 a b c d e`
+  - **[o7]** `a b (c d e) == o7 a b c d e`
+  - **[o8]** `a (b c d e) == o8 a b c d e`
+  - **[o9]** `a b c d (e f) == o9 a b c d e f`
+  - **[o10]** `o10 == o6`, that is, `oN == o(N-4) if N >= 10`
 - These rules can be used in writing pointfree definitions.
 - The `o3` is called as `(.:)` and the `o8` is `(.:.)` in `Data.Composition`.
 - Some facts about o-notations:
@@ -201,10 +161,6 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - `o o2 o2 == o7` (by rules [o6] and [o10])
   - `o4 o2 == o7`  (using `o o2 == o4` for the above)
   - `o (o o2) == o9` (by rule [o5])
-  - `o2 o4 == o o9 o (by experiment) == o o9 o o o o (by rule [o7]) == o o8 o o o o o o (by rule [o8])`
-  - `o o5 == o9 o2`
-  - `o o6 == o4 o4 == o o9 o2`
-  - `o2 o8 == o o8 o`
 
 ###Compositions of unary function and binary function
 - Let f be a binary function, and g and h be unary functions.

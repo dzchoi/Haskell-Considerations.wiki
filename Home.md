@@ -62,7 +62,7 @@ main = do
 ###Seemingly weak typing
 - Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.
 - But, it's not; `(1 :: Int) + 2.1` would lead to a compile-time error.
-- This seemingly weak typing comes from that `+` is defined on the typeclass `Num a` and the compiler chooses Double for the type of 2.1 and also chooses Double for 1 in accordance with the 2.1. (?)
+- This seemingly weak typing comes from that numbers in Haskell are of polymorphic type `Num a` (that is, of any type in the typeclass `Num a`) and `+` is defined on `Num a`. And the compiler chooses `Double` for 2.1 and also chooses `Double` for 1 in accordance with 2.1. (?)
 
 ###No serial or parallel bindings in `let` unlike ML
 - ML distinguishes serial bindings and parallel bindings in `let`.

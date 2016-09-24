@@ -132,7 +132,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - Functions that generate other functions are the happiest ones among all functions!
 
 ###Repeated applications of `(.)`
-- Let's define o = o1 = (.), o2 = (.) (.), o3 = (.) (.) (.), ...  
+- Let's define `o = o1 = (.)`, `o2 = (.) (.)`, `o3 = (.) (.) (.)`, ...  
   Then, we can have the following rules:
   - **[o0]** `a b c == (a b) c`
   - **[o1]** `a (b c) == o a b c`
@@ -164,36 +164,37 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 
 ###Compositions of unary function and binary function
 - Let f be a binary function, and g and h be unary functions.
-  - `fgxy  f g x y = f (g x) y      --or fgxy = o, that is, (.)`
-  - `fxgy  f g x y = f x (g y)      --or fxgy = o flip o2, that is (.) flip ((.) (.))`
-  - `fgxgy f g x y = f (g x) (g y)  --or fgxgy = o8 dup o3 flip o6 where dup f x = f x x`
-  - `fgxhy f g h x y = f (g x) (h y)  --or fgxhy = o3 flip o6`
-  - `gfxy  g f x y = g (f x y)      --or gfxy = o3`
-- The above gfxfy comes from:  
-  `g (f x) (f y)`  
-  == `o6 g f x f y               (by rule [o6])`  
-  == `flip (o6 g f) f x y`  
-  == `o3 flip o6 g f f x y       (by rule [o3])`  
-  == `dup (o3 flip o6 g) f x y`  
-  == `o8 dup o3 flip o6 g f x y  (by rule [o8])`
+```
+  fgxy  f g x y = f (g x) y        --or fgxy = o, that is, (.)
+  fxgy  f g x y = f x (g y)        --or fxgy = o flip o2, which is (.) flip ((.) (.))
+  fgxgy f g x y = f (g x) (g y)    --or fgxgy = o8 dup o3 flip o6 where dup f x = f x x
+  fgxhy f g h x y = f (g x) (h y)  --or fgxhy = o3 flip o6
+  gfxy  g f x y = g (f x y)        --or gfxy = o3
+
+{-  
+  The above gfxfy comes from:
+  g (f x) (f y)
+  == o6 g f x f y               (by rule [o6])
+  == flip (o6 g f) f x y
+  == o3 flip o6 g f f x y       (by rule [o3])
+  == dup (o3 flip o6 g) f x y
+  == o8 dup o3 flip o6 g f x y  (by rule [o8])
+-}
+```
 - We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.  
-  Then, we have `(.).(.) :: g -> (a -> f) -> a -> g ∘ f`, because
+  Then, we have `(.) . (.) :: g -> (a -> f) -> a -> g ∘ f`, because
   - if we let the second `(.)` be of type `:: g -> f -> g ∘ f`, then
   - we can say the first `(.)` is of type `:: (f -> g ∘ f) -> (a -> f) -> a -> g ∘ f`.
 
-  Equivalently, `(.).(.) :: (c -> d) -> (a -> b -> c) -> a -> b -> d`.
-- Or we can deduce (.).(.) from  
+  Equivalently, `(.) . (.) :: (c -> d) -> (a -> b -> c) -> a -> b -> d`.
+
+  Or, we can deduce `(.) . (.)` from  
   `g (f x y)`  
   == `o g (f x) y    -- using the definition of (.)`  
   == `(o g) (f x) y  -- function application is left associative`  
   == `o (o g) f x y  -- using the definition of (.)`  
   == `o o o g f x y  -- using the definition of (.)`  
-  or we could directly apply the rule [o3] to get the final expression.
-- _def_. (from Data.Composition)
-  - `(.:) == (.).(.) == (.) (.) (.) == o3`
-  - `(.:.) == (.).(.:) == o . o3 == o o o3 == o7 o o o o o (by rule [o7]) == o12 == o8 (by rule [o10])`
-  - `(.::) == (.).(.:.) == o . o8 == o2 o8`
-  - ...
+  (We could also apply the rule [o3] directly to get the final expression.)
 - For example,  
 ```
   notElem' = not .: elem

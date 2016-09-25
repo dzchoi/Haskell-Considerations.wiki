@@ -133,7 +133,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 
 ###Repeated applications of `(.)`
 - Let's define `o = o1 = (.)`, `o2 = (.) (.)`, `o3 = (.) (.) (.)`, ...  
-  Then, we can have the following rules:
+  Then, we can have the following rules (each of the rules comes trivially or from the rules above it):
   - **[o0]** `a b c == (a b) c`
   - **[o1]** `a (b c) == o a b c`
   - **[o2]** `a b (c d) == o2 a b c d`

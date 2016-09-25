@@ -66,7 +66,7 @@ main = do
 
 ###No serial or parallel bindings in `let` unlike ML
 - ML distinguishes serial bindings and parallel bindings in `let`.
-```
+  ```
 (* In SML/NJ *)
 
 let (* serial bindings *)
@@ -83,9 +83,9 @@ let (* parallel bindings *)
 in
     y             (* y = 3 *)
 end
-```
+  ```
 - In Haskell, order of declarations does not matter and bindings occur lazily.
-```
+  ```
 {- In Haskell -}
 
 let
@@ -97,7 +97,7 @@ let
     fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
 in
     y             -- y == 2
-```
+  ```
 
 ###Fibonacci sequence
 ```
@@ -171,23 +171,21 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 
 ###Compositions of unary function and binary function
 - Let f be a binary function, and g and h be unary functions.
-```
+  ```
   fgxy  f g x y = f (g x) y        --or fgxy = o, that is, (.)
   fxgy  f g x y = f x (g y)        --or fxgy = o flip o2, which is (.) flip ((.) (.))
   fgxgy f g x y = f (g x) (g y)    --or fgxgy = o8 dup o3 flip o6 where dup f x = f x x
   fgxhy f g h x y = f (g x) (h y)  --or fgxhy = o3 flip o6
   gfxy  g f x y = g (f x y)        --or gfxy = o3
-
-{-  
-  The above gfxfy comes from:
-  g (f x) (f y)
-  == o6 g f x f y               (by rule [o6])
-  == flip (o6 g f) f x y
-  == o3 flip o6 g f f x y       (by rule [o3])
-  == dup (o3 flip o6 g) f x y
+  ```
+  The above gfxfy comes from:  
+  g (f x) (f y)  
+  == o6 g f x f y               (by rule [o6])  
+  == flip (o6 g f) f x y  
+  == o3 flip o6 g f f x y       (by rule [o3])  
+  == dup (o3 flip o6 g) f x y  
   == o8 dup o3 flip o6 g f x y  (by rule [o8])
--}
-```
+
 - We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.  
   Then, we have `(.) . (.) :: g -> (a -> f) -> a -> g ∘ f`, because
   - if we let the second `(.)` be of type `:: g -> f -> g ∘ f`, then
@@ -203,8 +201,39 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   == `o o o g f x y  -- using the definition of (.)`  
   (We could also apply the rule [o3] directly to get the final expression.)
 - For example,  
-```
+  ```
   notElem' = not .: elem
   nand = not .: (&&)
   minus = (+) `fxgy` negate where fxgy = o flip o2
-```
+  ```
+
+###Why `foldl` cannot be used with an infinite list, while `foldr` can do?
+- `foldl f acc [a1, a2, a3, ..., an] == f (... (f (f (f acc a1) a2) a3) ...) an`  
+  `foldr f acc [a1, a2, a3, ..., an] == f a1 (f a2 (f a3 (... (f an acc) ...)))`
+
+  Both functions are supposed to **evaluate** its expression with from a1 to an (in spite of most documents describing `foldr` to be **defined** with from an to a1.)
+
+  And the actual definitions would be:  
+  ```
+  foldl _ acc [] = acc
+  foldl f acc (a:as) = foldl f (f acc a) as
+    -- The acc here acts as the accumulator holding the intermediate result so far.
+
+  foldr _ acc [] = acc
+  foldr f acc (a:as) = f a (foldr f acc as)
+    -- The acc here is just for sending an initial value all the way down to the end.
+  ```
+  Note that `foldr` invokes `foldr` through an argument of `f` (`acc` actually). So, if `f` in `foldr` does not need the argument `acc` during its evaluation, `foldr` can cut off the next `foldr` being evaluated. On the other hand, `foldl` invokes `foldl` directly regardless of the return value from `f` and we have no way to cut off the evaluation proceeding to the next `foldl` and all the way down to the end. Being defined as tail-recursive, `foldl` cannot be controlled to exit early in the repeated evaluations.
+
+  If we want to define a recursive function with the same way of `foldl` that is tail-recursive with a so-far accumulator as an argument, but we want it to exit early in some condition, we need to define it manually, without using the `foldl`.
+  ```
+  -- Instead of defining `elem1 e = foldl (\acc a -> acc || e == a) False`, we can write:
+  elem1 _ [] = False
+  elem1 e (a:as) = e == a || elem1 e as
+  ```
+
+- With `foldr`, we have to define `f` not to access `acc` in some condition, to properly deal with infinite lists. That is, even `foldr` might blow up with infinite lists unless `f` is defined as such.
+  ```
+  elem2 e = foldr (\a acc -> e == a || acc) False  -- ok with infinite lists
+  elem3 e = foldr (\a acc -> acc || e == a) False  -- it will always try to the end of the list
+  ```

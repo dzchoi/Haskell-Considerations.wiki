@@ -41,7 +41,7 @@
 - short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `singleton ls = not (null ls) && null (tail ls)`.)
 - handling of infinite lists (as streams)
 - no forward declarations needed
-- non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined, strictly evaluated and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` stores (and updates) the intermediate `1 : 2 : 3 : []` in an argument on the stack, while `take` stores (and updates) it in the chunk managed by Haskell internally.
+- non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined, strictly evaluated and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` stores (and updates) the intermediate `1 : 2 : 3 : []` in an argument on the stack, while `take` stores (and updates) it in the thunk managed by Haskell internally.
 
 ###Functions with no parameters
 - No such a thing in Haskell! Every function should have a parameter.
@@ -237,3 +237,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   elem2 e = foldr (\a acc -> e == a || acc) False  -- ok with infinite lists
   elem3 e = foldr (\a acc -> acc || e == a) False  -- it will always try to the end of the list
   ```
+
+###Use `foldl'` instead of `foldl`
+- `foldl` is a way of recursion accumulating the intermediate results with an accumulator while traversing a list from the head. With the lazy nature of Haskell, `foldl` while running keeps each accumulator as a thunk, not as a strict value. But, why do we need it as a thunk, even we already know the every bit of its building procedure? It is as if we check and know that all materials are ready but we does not build using them. Laziness is useful only when we don't know whether all materials are ready or not at that time. 
+- The only cases that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily. 

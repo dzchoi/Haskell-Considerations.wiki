@@ -239,5 +239,5 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   ```
 
 ###Use `foldl'` instead of `foldl`
-- `foldl` is a way of recursion accumulating the intermediate results with an accumulator as an argument while traversing a list. With the lazy nature of Haskell, `foldl` while running keeps each accumulator as a thunk, not as a strict value. But, why do we need it as a thunk, even we already know the every part of the thunk? Laziness is useful only when we don't know whether some parts of a thunk are ready or not at that time.(?)
+- `foldl` is a way of recursion accumulating the intermediate results with an accumulator as an argument of each recursive call while traversing a list. With the lazy nature of Haskell, `foldl` while running keeps each accumulator as a thunk, not as a strict value. But, why do we need it as a thunk, even we already know the every part of the thunk? Laziness is useful only when we don't need to know whether some parts of a thunk are ready or not unless necessary.
 - The only case that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily.

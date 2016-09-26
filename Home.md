@@ -129,6 +129,13 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 
 ###Functions!
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
+- For example, `foldl` can be defined with `foldr` by making a function dynamically and gradually:
+
+  ```
+  myFoldl' f acc as = foldr (\a g z -> f (g z) a) id as acc
+    -- "foldr (\a g z -> f (g z) a) id as" will give us a function of
+    -- "\z -> f (... (f (f (id z) a1) a2) ...) an" and we can call it with acc.
+  ```
 - Functions that generate other functions are the happiest ones among all functions!
 
 ###Repeated applications of `(.)`

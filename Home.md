@@ -207,10 +207,12 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   == `o (o g) f x y  -- using the definition of (.)`  
   == `o o o g f x y  -- using the definition of (.)`  
   (We could also apply the rule [o3] directly to get the final expression.)
-- For example,  
+- For example,
+
   ```
   notElem' = not .: elem
   nand = not .: (&&)
+  countIf = length .: filter
   minus = (+) `fxgy` negate where fxgy = o flip o2
   ```
 

@@ -214,6 +214,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   nand = not .: (&&)
   countIf = length .: filter
   minus = (+) `fxgy` negate where fxgy = o flip o2
+  find = head .: dropWhile . (not .)  -- find p as = head $ dropWhile (not . p) as
   ```
 
 ###Why `foldl` cannot be used with an infinite list, while `foldr` can do?

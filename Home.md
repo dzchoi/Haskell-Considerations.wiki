@@ -174,7 +174,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   ```
   fgxy  f g x y = f (g x) y        --or fgxy = o, that is, (.)
   fxgy  f g x y = f x (g y)        --or fxgy = o flip o2, which is (.) flip ((.) (.))
-  fgxgy f g x y = f (g x) (g y)    --or fgxgy = o8 dup o3 flip o6 where dup f x = f x x
+  fgxgy f g x y = f (g x) (g y)    --or fgxgy = on = o8 dup o3 flip o6 where dup f x = f x x
   fgxhy f g h x y = f (g x) (h y)  --or fgxhy = o3 flip o6
   gfxy  g f x y = g (f x y)        --or gfxy = o3
   ```

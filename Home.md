@@ -36,7 +36,7 @@
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.
 - `error :: String -> a` can also be used as `undefined` with an error message being printed to the console.
 
-###Virtue of the lazy evaluation. Haskell allows:
+###By virtue of the laziness, Haskell allows:
 - optimized iteration; even if we map something over a list several times and filter it several times, it will only pass over the list once.
 - short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `singleton ls = not (null ls) && null (tail ls)`.)
 - handling of infinite lists (as streams)

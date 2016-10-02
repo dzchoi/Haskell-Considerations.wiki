@@ -43,9 +43,10 @@
 - no forward declarations needed
 - non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined, strictly evaluated and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` stores (and updates) the intermediate `1 : 2 : 3 : []` in an argument on the stack, while `take` stores (and updates) it in the thunk managed by Haskell internally.
 
-###Functions with no parameters
-- No such a thing in Haskell! Every function should have a parameter.
-- Haskell can define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it act as nothing but a named constant (`f = "hello"`).
+###Nullary functions (functions with no parameters)
+- Because of functions having no side-effects, Haskell does not distinguish a nullary function and a (named) constant.
+- For example, the constant `True` is called as a value constructor for the `Bool` type.
+- Like C, Haskell can actually define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it acts as nothing but a named constant (`f = "hello"`).
 
 ###Polymorphism vs static typing
 - There are two kinds of polymorphism in Haskell, the parametric polymorphism and the ad-hoc polymorphism (see https://wiki.haskell.org/Polymorphism). However, this distinction is only for when defining functions, not when calling functions.

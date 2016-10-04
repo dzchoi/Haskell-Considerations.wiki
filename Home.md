@@ -254,7 +254,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - The only case that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily.
 
 ###What is an IO action in a formal perspective?
-- IO action is a value of type `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
+- IO action is a value of `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
 
   ```
   type IO a = RealWorld -> (RealWorld, a)
@@ -263,6 +263,8 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
       -- Actually IO a is defined in GHC.Types as,
       -- newtype IO a = IO (State# RealWorld -> (# State# RealWorld, a #))
   ```
-- Thus, `IO a` is a function and is almost as normal as a pure function. It can be passed to a function, returned from a function, and composed with another function, but with one exception that it can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run.
+- Thus, `IO a` is a **function** and is as normal as a pure function. It can be passed as an argument to a function and returned as a result from a function. But,
+  - it can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run. That means, we can evaluate it only through `main`.
+  - the only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The (<-) binding operator, mapM, filterM and something like them are all based on (>>=).)
 - And Haskell just tags with a type `:: IO a` any function that might have a side-effect.
 - ......

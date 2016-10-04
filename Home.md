@@ -264,7 +264,9 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
       -- newtype IO a = IO (State# RealWorld -> (# State# RealWorld, a #))
   ```
 - Thus, `IO a` is a **function** and is as normal as a pure function. It can be passed as an argument to a function and returned as a result from a function. But,
-  - it can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run. That means, we can evaluate it only through `main`.
-  - the only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The (<-) binding operator, mapM, filterM and something like them are all based on (>>=).)
-- And Haskell just tags with a type `:: IO a` any function that might have a side-effect.
-- ......
+  - It can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run. That means, we can evaluate it only through `main`.
+  - The only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The `(<-)` binding operator, `mapM`, `filterM` and something like them are all based on `(>>=)`.)
+- And Haskell happens to use the type `:: IO a` for a function that has a `side-effect`.
+  - Honestly, Haskell knows nothing about whether a function actually has a side-effect or not. But, all runtime library functions having side-effects have been marked with type `::IO a`.
+  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then by the Haskell type system, the new IO action also gets to have a type `::IO a`.
+  - Those IO actions are evaluated only through calling `main`.

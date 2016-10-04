@@ -249,6 +249,20 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   elem3 e = foldr (\a acc -> acc || e == a) False  -- it will always try to the end of the list
   ```
 
-###Use `foldl'` instead of `foldl` if ever possible
+###Use `foldl'` instead of `foldl` whenever possible
 - `foldl` is a way of recursion accumulating the intermediate results with an accumulator as an argument of each recursive call while traversing a list. With the lazy nature of Haskell, `foldl` while running keeps each accumulator as a thunk, not as a strict value. But, why do we need it as a thunk, even we already know the every part of the thunk? Laziness is useful only when we don't need to know whether some parts of a thunk are ready or not unless necessary.
 - The only case that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily.
+
+###What is an IO action in a formal perspective?
+- IO action is a value of type `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
+
+  ```
+  type IO a = RealWorld -> (RealWorld, a)
+      -- where RealWorld is a fake type for something that is used like a baton which gets passed
+      -- between all procedures (IO actions) called by 'main' in strict order.
+      -- Actually IO a is defined in GHC.Types as,
+      -- newtype IO a = IO (State# RealWorld -> (# State# RealWorld, a #))
+  ```
+- Thus, `IO a` is a function and is almost as normal as a pure function. It can be passed to a function, returned from a function, and composed with another function, but with one exception that it can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run.
+- And Haskell just tags with a type `:: IO a` any function that might have a side-effect.
+- ......

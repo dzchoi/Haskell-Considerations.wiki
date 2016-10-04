@@ -268,5 +268,5 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - The only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The `(<-)` binding operator, `mapM`, `filterM` and something like them are all based on `(>>=)`.)
 - And Haskell happens to use the type `:: IO a` for a function that has a `side-effect`.
   - Honestly, Haskell knows nothing about whether a function actually has a side-effect or not. But, all runtime library functions having side-effects have been marked with type `::IO a`.
-  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then by the Haskell type system, the new IO action also gets to have a type `::IO a`.
+  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then by the Haskell type system, the new IO action also comes to have a type `::IO a`.
   - Those IO actions are evaluated only through calling `main`.

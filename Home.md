@@ -30,6 +30,24 @@
   - Execution is forced by the runtime, so it is the fundamental trigger to evaluations, which will not be done unless triggered.
   - In Haskell, we can't create an IO action from scratch, no matter how hard we try. Also, we can't execute an IO action inside the program. For that we have to return it from `main`. So an IO action is truly indescribable.
 
+###What is an IO action in a formal perspective?
+- IO action is a value of `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
+
+  ```
+  type IO a = RealWorld -> (RealWorld, a)
+      -- where RealWorld is a fake type for something that is used like a baton which gets passed
+      -- between all procedures (IO actions) called by 'main' in strict order.
+      -- Actually IO a is defined in GHC.Types as,
+      -- newtype IO a = IO (State# RealWorld -> (# State# RealWorld, a #))
+  ```
+- Thus, `IO a` is a **function** and is as normal as a pure function. It can be passed as an argument to a function and returned as a result from a function. But,
+  - It can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run. That means, we can evaluate it only through `main`.
+  - The only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The `(<-)` binding operator, `mapM`, `filterM` and something like them are all based on `(>>=)`.)
+- Haskell uses the type `:: IO a` for a function that has a `side-effect`.
+  - Honestly, Haskell knows nothing about whether a function actually has a side-effect or not. But, all runtime library functions having side-effects have been marked with type `::IO a`.
+  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then by the Haskell type system, the new IO action also comes to have a type `::IO a`.
+  - Those IO actions are evaluated only through calling `main`.
+
 ###Bottem (⊥)
 - _def_: `undefined = undefined :: a`
 - an object(expression) that leads to a runtime error when **evaluated**
@@ -252,21 +270,3 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 ###Use `foldl'` instead of `foldl` whenever possible
 - `foldl` is a way of recursion accumulating the intermediate results with an accumulator as an argument of each recursive call while traversing a list. With the lazy nature of Haskell, `foldl` while running keeps each accumulator as a thunk, not as a strict value. But, why do we need it as a thunk, even we already know the every part of the thunk? Laziness is useful only when we don't need to know whether some parts of a thunk are ready or not unless necessary.
 - The only case that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily.
-
-###What is an IO action in a formal perspective?
-- IO action is a value of `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
-
-  ```
-  type IO a = RealWorld -> (RealWorld, a)
-      -- where RealWorld is a fake type for something that is used like a baton which gets passed
-      -- between all procedures (IO actions) called by 'main' in strict order.
-      -- Actually IO a is defined in GHC.Types as,
-      -- newtype IO a = IO (State# RealWorld -> (# State# RealWorld, a #))
-  ```
-- Thus, `IO a` is a **function** and is as normal as a pure function. It can be passed as an argument to a function and returned as a result from a function. But,
-  - It can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run. That means, we can evaluate it only through `main`.
-  - The only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The `(<-)` binding operator, `mapM`, `filterM` and something like them are all based on `(>>=)`.)
-- And Haskell happens to use the type `:: IO a` for a function that has a `side-effect`.
-  - Honestly, Haskell knows nothing about whether a function actually has a side-effect or not. But, all runtime library functions having side-effects have been marked with type `::IO a`.
-  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then by the Haskell type system, the new IO action also comes to have a type `::IO a`.
-  - Those IO actions are evaluated only through calling `main`.

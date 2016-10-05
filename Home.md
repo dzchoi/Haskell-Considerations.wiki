@@ -43,9 +43,9 @@
 - Thus, `IO a` is a **function** and is as normal as a pure function. It can be passed as an argument to a function and returned as a result from a function. But,
   - It can be evaluated only with a RealWorld and a RealWorld is only given to the `main` function when our program is about to run. That means, we can evaluate it only through `main`.
   - The only way to deal with `a` from `IO a` is through applying another IO action function (`:: a -> IO b`) on it with the binding operator `(>>=) :: IO a -> (a -> IO b) -> IO b`. (The `(<-)` binding operator, `mapM`, `filterM` and something like them are all based on `(>>=)`.)
-- Haskell uses the type `:: IO a` for a function that has a `side-effect`.
+- Haskell uses the type `:: IO a` for a function that has a `side-effect`, because:
   - Honestly, Haskell knows nothing about whether a function actually has a side-effect or not. But, all runtime library functions having side-effects have been marked with type `::IO a`.
-  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then by the Haskell type system, the new IO action also comes to have a type `::IO a`.
+  - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then, the new IO action also comes to have a type `::IO a`, since the only manipulations on `IO a` are `(>>) :: IO a -> IO b -> IO b` and `(>>=) :: IO a -> (a -> IO a) -> IO b`, which just builds another IO actions.
   - Those IO actions are evaluated only through calling `main`.
 
 ###Bottem (⊥)

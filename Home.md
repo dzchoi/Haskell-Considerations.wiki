@@ -70,13 +70,25 @@
 - There are two kinds of polymorphism in Haskell, the parametric polymorphism and the ad-hoc polymorphism (see https://wiki.haskell.org/Polymorphism). However, this distinction is only for when defining functions, not when calling functions.
 - For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only arguments of the types in `Num` typeclass.
 - However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a `statically typed` language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.
-```
-test x y = fromIntegral x + y -- y may be of any type in Num typeclass
-main = do
-    print $ test 2 3               -- will output Int
-    print $ test 2 (3 :: Integer)  -- will output Integer
-    print $ test 2 3.1             -- will output Double
-```
+
+  ```
+  test x y = fromIntegral x + y -- y may be of any type in Num typeclass
+  main = do
+      print $ test 2 3               -- will output Int
+      print $ test 2 (3 :: Integer)  -- will output Integer
+      print $ test 2 3.1             -- will output Double
+  ```
+- For example, the Reverse Polish notation calculator in the book, "Learn You a Haskell for Great Good!" is implemented as a function to calculate a given RPN expression and return a result of any numerical type. Note it is using `read` in it without a type annotation. It is polymorphic but is polymorphic up to the implementation. If we want to use it and we want to display its result to screen, we have to choose a specific type for the result.
+  ```
+  import Data.List (words)
+
+  solveRPN :: (Num a, Read a) => String -> a
+  solveRPN = head . (foldl foldingFunction []) . words where
+    foldingFunction (x:y:ys) "*" = (x * y):ys
+    foldingFunction (x:y:ys) "+" = (x + y):ys
+    foldingFunction (x:y:ys) "-" = (x - y):ys
+    foldingFunction xs numberString = (read numberString):xs
+  ```
 
 ###Seemingly weak typing
 - Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.

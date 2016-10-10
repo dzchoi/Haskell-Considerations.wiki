@@ -78,7 +78,7 @@
       print $ test 2 (3 :: Integer)  -- will output Integer
       print $ test 2 3.1             -- will output Double
   ```
-- For example, the Reverse Polish notation calculator in the book, "Learn You a Haskell for Great Good!" is implemented as a function to calculate a given RPN expression and return a result of any numerical type. Note it is using `read` in it without a type annotation. It is polymorphic but is polymorphic up to the implementation. If we want to use it and we want to display its result to screen, we have to choose a specific type for the result.
+- For example, the Reverse Polish notation calculator in the book, "Learn You a Haskell for Great Good!" is implemented as a function to calculate a given RPN expression and return a result of any numerical type. Note it is using `read` in it without a type annotation. It returns a polymorphic type `a` and is polymorphic as such, but is polymorphic in regard to the implementation. If we want to use it and we want to display its result to screen, we have to choose a specific type for the result.
   ```
   import Data.List (words)
 

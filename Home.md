@@ -48,7 +48,7 @@
   - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then, the new IO action also comes to have a type `::IO a`, since the only manipulators on `IO a` are `(>>) :: IO a -> IO b -> IO b` and `(>>=) :: IO a -> (a -> IO a) -> IO b`, which just builds another IO actions.
   - Those IO actions are executed only through calling `main`.
 
-###Bottem (⊥)
+###Bottom (⊥)
 - _def_: `undefined = undefined :: a`
 - an object(expression) that leads to a runtime error when **evaluated**
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.

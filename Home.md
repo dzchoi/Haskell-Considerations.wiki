@@ -78,16 +78,30 @@
       print $ test 2 (3 :: Integer)  -- will output Integer
       print $ test 2 3.1             -- will output Double
   ```
-- For example, the Reverse Polish notation calculator in the book, "Learn You a Haskell for Great Good!" is implemented as a function to calculate a given RPN expression and return a result of any numerical type. Note it is using `read` in it without a type annotation. It returns a polymorphic type `a` and is polymorphic as such, but is polymorphic in regard to the implementation only. If we want to use it and we want to display its result to screen, we have to choose a specific type for the result before calling it.
+- For example, the Reverse Polish notation calculator in the book, "Learn You a Haskell for Great Good!" is implemented as a function to calculate a given RPN expression and return a result of any numerical type. Note it is using `read` in it without a type annotation. It returns a polymorphic type `a` and is polymorphic as such, but is polymorphic in regard to the implementation only. If we want to use it and we want to display its result to screen, we have to choose a specific type for the result before calling it, or the compiler will choose `Int` by default.
   ```
   import Data.List (words)
 
   solveRPN :: (Num a, Read a) => String -> a
   solveRPN = head . (foldl foldingFunction []) . words where
-    foldingFunction (x:y:ys) "*" = (x * y):ys
-    foldingFunction (x:y:ys) "+" = (x + y):ys
-    foldingFunction (x:y:ys) "-" = (x - y):ys
-    foldingFunction xs numberString = (read numberString):xs
+      foldingFunction (x:y:ys) "*" = (x * y):ys
+      foldingFunction (x:y:ys) "+" = (x + y):ys
+      foldingFunction (x:y:ys) "-" = (x - y):ys
+      foldingFunction xs numberString = (read numberString):xs
+  
+  main :: IO ()
+  main = do
+      putStrLn "enter an RPN expression:"
+      expression <- getLine
+      putStrLn $ "= " ++ show(solveRPN expression)
+      main
+
+  -- When running,
+  -- enter an RPN expression:
+  -- 1 2 3 + *
+  -- = 5
+  -- 1.0 2 3 + *
+  -- solveRPN: Prelude.read: no parse
   ```
 
 ###Seemingly weak typing

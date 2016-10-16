@@ -204,7 +204,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   o 1 = (.)
   o n | n > 1 = o (n-1) (.)
 ```
-- These rules can be used in writing pointfree definitions.
+- These rules can be used in writing point-free definitions.
 - The `o3` is called as `(.:)` and the `o8` is `(.:.)` in `Data.Composition`.
 - Some facts about o-notations:
   - `o2 o == o3` (`oN o == o(N+1)` in general)
@@ -261,6 +261,17 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   minus = (+) `fxgy` negate where fxgy = o flip o2
   find = head .: dropWhile . (not .)  -- find p as = head $ dropWhile (not . p) as
   ```
+###Point-free definitions involving pairs
+- Prelude has:
+  - `curry :: ((a,b) -> c) -> a -> b -> c`
+  - `uncurry :: (a -> b -> c) -> (a,b) -> c`
+- So, we can have, for any function f:
+  - `f x y == uncurry f (x, y)`
+  - `f (x, y) == curry f x y`
+- For example, `apply1 :: (a -> b) -> (a,c) -> (b,c)` can be defined as:
+  - `apply1 f (a, c) = (f a, c) = (,) (f a) c = ((,) . f) a c = uncurry ((,) . f) (a, c)`
+  - so `apply1 f = uncurry ((,) . f) = uncurry ( ((,) .) f ) = ( uncurry . ((,) .) ) f`
+  - so `apply1 = uncurry . ((,) .)`
 
 ###Why `foldl` cannot be used with an infinite list, while `foldr` can do?
 - `foldl f acc [a1, a2, a3, ..., an] == f (... (f (f (f acc a1) a2) a3) ...) an`  

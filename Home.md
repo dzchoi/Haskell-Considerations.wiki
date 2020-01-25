@@ -30,7 +30,7 @@
   - Execution is forced by the runtime, so it is the fundamental trigger to evaluations, which will not be done unless triggered.
   - In Haskell, we can't create an IO action from scratch, no matter how hard we try. Also, we can't execute an IO action inside the program. For that we have to return it from `main`. So an IO action is truly indescribable.
 
-###What is an IO action in a formal perspective?
+### What is an IO action in a formal perspective?
 - IO action is a value of type `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
 
   ```
@@ -48,25 +48,25 @@
   - There is no way of making an IO action from scratch (without using `foreign import`). We can make an IO action only by expanding (and/or composing) other IO actions. Then, the new IO action also comes to have a type `::IO a`, since the only manipulators on `IO a` are `(>>) :: IO a -> IO b -> IO b` and `(>>=) :: IO a -> (a -> IO a) -> IO b`, which just builds another IO actions.
   - Those IO actions are executed only through calling `main`.
 
-###Bottom (⊥)
+### Bottom (⊥)
 - _def_: `undefined = undefined :: a`
 - an object(expression) that leads to a runtime error when **evaluated**
 - It would be nearly useless without the lazy evaluation; the strict evaluation would lead to a runtime error immediately at its very existence.
 - `error :: String -> a` can also be used as `undefined` with an error message being printed to the console.
 
-###By virtue of the laziness, Haskell allows:
+### By virtue of the laziness, Haskell allows:
 - optimized iteration; even if we map something over a list several times and filter it several times, it will only pass over the list once.
 - short-circuit evaluation for free (Even in the pure functional programming, the short-circuit evaluation is necessary to avoid some runtime errors such as `singleton ls = not (null ls) && null (tail ls)`.)
 - handling of infinite lists (as streams)
 - no forward declarations needed
 - non-tail recursive functions to evaluate with the same amount of stack space as the recursive ones would do; Assuming `take' :: [a] -> Int -> [a] -> [a]` is a user-defined, strictly evaluated and tail recursive version of `take`, with the lazy evaluation, we will get `take' [] 3 [1..] == take' (1 : 2 : 3 : []) 0 [4..]` and `take 3 [1..] == 1 : 2 : 3 : take 0 [4..]`. That means, `take'` stores (and updates) the intermediate `1 : 2 : 3 : []` in an argument on the stack, while `take` stores (and updates) it in the thunk managed by Haskell internally.
 
-###Nullary functions (functions with no parameters)
+### Nullary functions (functions with no parameters)
 - Because of functions having no side-effects, Haskell does not distinguish a nullary function and a (named) constant.
 - For example, the constant `True` is called as a value constructor for the `Bool` type.
 - Like C, Haskell can actually define a function accepting only unit `()` (say, `f () = "hello"`). But, it's useless because it acts as nothing but a named constant (`f = "hello"`).
 
-###Polymorphism vs static typing
+### Polymorphism vs static typing
 - There are two kinds of polymorphism in Haskell, the parametric polymorphism and the ad-hoc polymorphism (see https://wiki.haskell.org/Polymorphism). However, this distinction is only for when defining functions, not when calling functions.
 - For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only arguments of the types in `Num` typeclass.
 - However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a `statically typed` language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.
@@ -104,12 +104,12 @@
   -- solveRPN: Prelude.read: no parse
   ```
 
-###Seemingly weak typing
+### Seemingly weak typing
 - Haskell seems to allow an implicit type conversion; `1 + 2.1 == 3.1`.
 - But, it's not; `(1 :: Int) + 2.1` would lead to a compile-time error.
 - This seemingly weak typing comes from that numbers in Haskell are of polymorphic type `Num a` (that is, of any type in the typeclass `Num a`) and `+` is defined on `Num a`. And the compiler chooses `Double` for 2.1 and also chooses `Double` for 1 in accordance with 2.1. (?)
 
-###No serial or parallel bindings in `let` unlike ML
+### No serial or parallel bindings in `let` unlike ML
 - ML distinguishes serial bindings and parallel bindings in `let`.
   ```
 (* In SML/NJ *)
@@ -144,7 +144,7 @@ in
     y             -- y == 2
   ```
 
-###Fibonacci sequence
+### Fibonacci sequence
 ```
 -- naive version
 fib1 0 = 0
@@ -168,11 +168,11 @@ fib4 = 0 : 1 : [ x+y | (x, y) <- zip fib4 (tail fib4) ]
 fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 ```
 
-###Patterns are not a first-class citizen.
+### Patterns are not a first-class citizen.
 - Patterns are not allowed to be passed as an argument, returned from a function, or bound to a name.
 - They are used only in special constructs such as function definition, `case`-`of` expression, `let` binding, and `where` binding.
 
-###Functions!
+### Functions!
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
 - For example, `foldl` can be defined with `foldr` by making a function dynamically and gradually:
 
@@ -183,7 +183,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   ```
 - Functions that generate other functions are the happiest ones among all functions!
 
-###Repeated applications of `(.)`
+### Repeated applications of `(.)`
 - Let's define `o = o1 = (.)`, `o2 = (.) (.)`, `o3 = (.) (.) (.)`, ...  
   Then, we can have the following rules (each of the rules comes trivially or from the rules above it):
   - **[o0]** `a b c == (a b) c`
@@ -221,7 +221,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - `o4 o2 == o7`  (using `o o2 == o4` for the above)
   - `o (o o2) == o9` (by rule [o5])
 
-###Compositions of unary function and binary function
+### Compositions of unary function and binary function
 - Let f be a binary function, and g and h be unary functions.
   ```
   fgxy  f g x y = f (g x) y        --or fgxy = o, that is, (.)
@@ -262,7 +262,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   find = head .: dropWhile . (not .)  -- find p as = head $ dropWhile (not . p) as
   ```
 
-###Point-free definitions involving pairs
+### Point-free definitions involving pairs
 - Prelude has:
   - `curry :: ((a,b) -> c) -> a -> b -> c`
   - `uncurry :: (a -> b -> c) -> (a,b) -> c`
@@ -274,7 +274,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - so `apply1 f = uncurry ((,) . f) = uncurry ( ((,) .) f ) = ( uncurry . ((,) .) ) f`
   - so `apply1 = uncurry . ((,) .)`
 
-###Why `foldl` cannot be used with an infinite list, while `foldr` can do?
+### Why `foldl` cannot be used with an infinite list, while `foldr` can do?
 - `foldl f acc [a1, a2, a3, ..., an] == f (... (f (f (f acc a1) a2) a3) ...) an`  
   `foldr f acc [a1, a2, a3, ..., an] == f a1 (f a2 (f a3 (... (f an acc) ...)))`
 
@@ -305,11 +305,11 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   elem3 e = foldr (\a acc -> acc || e == a) False  -- it will always try to the end of the list
   ```
 
-###Use `foldl'` instead of `foldl` whenever possible
+### Use `foldl'` instead of `foldl` whenever possible
 - `foldl` is a way of recursion accumulating the intermediate results with an accumulator as an argument of each recursive call while traversing a list. With the lazy nature of Haskell, `foldl` while running keeps each accumulator as a thunk, not as a strict value. But, why do we need it as a thunk, even we already know the every part of the thunk? Laziness is useful only when we don't need to know whether some parts of a thunk are ready or not unless necessary.
 - The only case that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily.
 
-###Functors and Foldables
+### Functors and Foldables
 ```
 3 + 1 == 4
 3 + Nothing -- compile-error

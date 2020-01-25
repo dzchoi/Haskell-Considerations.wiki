@@ -33,7 +33,7 @@
 ### What is an IO action in a formal perspective?
 - IO action is a value of type `:: IO a`, which is defined as a type synonym (see https://wiki.haskell.org/IO_inside):
 
-  ```
+  ```haskell
   type IO a = RealWorld -> (RealWorld, a)
       -- where RealWorld is a fake type for something that is used like a baton which gets passed
       -- between all procedures (IO actions) called by 'main' in strict order.
@@ -71,7 +71,7 @@
 - For example, the function `id :: a -> a` is believed to be defined using the parametric polymorphism and the function `(+) :: Num a => a -> a -> a` is defined using the ad-hoc polymorphism. However, no more distinguished consideration is needed for calling `(+)` than for calling `id`, except that `(+)` should take only arguments of the types in `Num` typeclass.
 - However, when calling these functions at all, we have to use very specific types for the arguments with each call, although we can use different types from one call to another. It's because since Haskell is a `statically typed` language, it has to know all the types before the code is compiled. That said, do not be confused by that these polymorphic functions still can be used for defining other polymorphic functions.
 
-  ```
+  ```haskell
   test x y = fromIntegral x + y -- y may be of any type in Num typeclass
   main = do
       print $ test 2 3               -- will output Int
@@ -79,7 +79,7 @@
       print $ test 2 3.1             -- will output Double
   ```
 - For example, the Reverse Polish notation calculator in the book, "Learn You a Haskell for Great Good!" is implemented as a function to calculate a given RPN expression and return a result of any numerical type. Note it is using `read` in it without a type annotation. It returns a polymorphic type `a` and is polymorphic as such, but is polymorphic in regard to the implementation only. If we want to use it and we want to display its result to screen, we have to choose a specific type for the result before calling it, or the compiler will choose `Int` by default.
-  ```
+  ```haskell
   import Data.List (words)
 
   solveRPN :: (Num a, Read a) => String -> a
@@ -111,41 +111,41 @@
 
 ### No serial or parallel bindings in `let` unlike ML
 - ML distinguishes serial bindings and parallel bindings in `let`.
-  ```
-(* In SML/NJ *)
+  ```haskell
+  (* In SML/NJ *)
 
-let (* serial bindings *)
-    val x = 1
-    val x = x + 1
-in
-    x             (* x = 2 *)
-end;
+  let (* serial bindings *)
+      val x = 1
+      val x = x + 1
+  in
+      x             (* x = 2 *)
+  end;
 
-val x = 1;
-let (* parallel bindings *)
-    val x = x + 1 (* x = 2 *)
-    and y = x + 2 (* y = 3 *)
-in
-    y             (* y = 3 *)
-end
+  val x = 1;
+  let (* parallel bindings *)
+      val x = x + 1 (* x = 2 *)
+      and y = x + 2 (* y = 3 *)
+  in
+      y             (* y = 3 *)
+  end
   ```
 - In Haskell, order of declarations does not matter and bindings occur lazily.
-  ```
-{- In Haskell -}
+  ```haskell
+  {- In Haskell -}
 
-let
-    y = x + 1     -- y == 2
-    x = 1
-    -- x = x + 1  -- Error: the same x cannot be defined again
-    z = z + 1     -- It's ok but takes forever to evaluate
-    a = 1 : a     -- a == [1,1,...]
-    fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
-in
-    y             -- y == 2
+  let
+      y = x + 1     -- y == 2
+      x = 1
+      -- x = x + 1  -- Error: the same x cannot be defined again
+      z = z + 1     -- It's ok but takes forever to evaluate
+      a = 1 : a     -- a == [1,1,...]
+      fib = 1 : 1 : [ x+y | x <- fib, y <- tail fib ]  -- infinite list of fibonacci sequence
+  in
+      y             -- y == 2
   ```
 
 ### Fibonacci sequence
-```
+```haskell
 -- naive version
 fib1 0 = 0
 fib1 1 = 1
@@ -176,7 +176,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - In Haskell, functions are not only passed as arguments to other functions and returned as return values from other functions, but can also be generated on the fly (though they should conform to the types that are known to the compiler), whereas functions in C are given birth by a programmer at the source code and cannot be generated dynamically.
 - For example, `foldl` can be defined with `foldr` by making a function dynamically and gradually:
 
-  ```
+  ```haskell
   myFoldl' f acc as = foldr (\a g z -> f (g z) a) id as acc
     -- "foldr (\a g z -> f (g z) a) id as" will give us a function of
     -- "\z -> f (... (f (f (id z) a1) a2) ...) an" and we can call it with acc.
@@ -199,7 +199,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   - **[o10]** `o10 == o6`, that is, `oN == o(N-4) if N >= 10`
 
 - We might be tempted to define these oNs in a general form, but only to fail.
-```
+```haskell
   -- We cannot define these as follows since the type cannot be determined.
   o 1 = (.)
   o n | n > 1 = o (n-1) (.)
@@ -223,20 +223,22 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 
 ### Compositions of unary function and binary function
 - Let f be a binary function, and g and h be unary functions.
-  ```
+  ```haskell
   fgxy  f g x y = f (g x) y        --or fgxy = o, that is, (.)
   fxgy  f g x y = f x (g y)        --or fxgy = o flip o2, which is (.) flip ((.) (.))
   fgxgy f g x y = f (g x) (g y)    --or fgxgy = on = o8 dup o3 flip o6 where dup f x = f x x
   fgxhy f g h x y = f (g x) (h y)  --or fgxhy = o3 flip o6
   gfxy  g f x y = g (f x y)        --or gfxy = o3
   ```
-  The above gfxfy comes from:  
-  g (f x) (f y)  
-  == o6 g f x f y               (by rule [o6])  
+  The above `gfxfy` comes from:  
+  ```haskell
+  g (f x) (f y)
+  == o6 g f x f y              -- by rule [o6])  
   == flip (o6 g f) f x y  
-  == o3 flip o6 g f f x y       (by rule [o3])  
+  == o3 flip o6 g f f x y       -- by rule [o3])  
   == dup (o3 flip o6 g) f x y  
-  == o8 dup o3 flip o6 g f x y  (by rule [o8])
+  == o8 dup o3 flip o6 g f x y  -- by rule [o8])
+  ```
 
 - We can consider `(.) :: g -> f -> g ∘ f`, assuming g and f are composable.  
   Then, we have `(.) . (.) :: g -> (a -> f) -> a -> g ∘ f`, because
@@ -254,7 +256,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   (We could also apply the rule [o3] directly to get the final expression.)
 - For example,
 
-  ```
+  ```haskell
   notElem' = not .: elem
   nand = not .: (&&)
   countIf = length .: filter
@@ -281,7 +283,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   Both functions are supposed to **evaluate** its expression with from a1 to an (in spite of most documents describing `foldr` to be **defined** with from an to a1.)
 
   And the actual definitions would be:  
-  ```
+  ```haskell
   foldl _ acc [] = acc
   foldl f acc (a:as) = foldl f (f acc a) as
     -- The acc here acts as the accumulator holding the intermediate result so far.
@@ -293,14 +295,14 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
   Note that `foldr` invokes `foldr` through an argument of `f` (`acc` actually). So, if `f` in `foldr` does not need the argument `acc` during its evaluation, `foldr` can cut off the next `foldr` being evaluated. On the other hand, `foldl` invokes `foldl` directly regardless of the return value from `f` and we have no way to cut off the evaluation proceeding to the next `foldl` and all the way down to the end. Being defined as tail-recursive, `foldl` cannot be controlled to exit early in the repeated evaluations.
 
   If we want to define a recursive function with the same way of `foldl` that is tail-recursive with a so-far accumulator as an argument, but we want it to exit early in some condition, we need to define it manually, without using the `foldl`.
-  ```
+  ```haskell
   -- Instead of defining `elem1 e = foldl (\acc a -> acc || e == a) False`, we can write:
   elem1 _ [] = False
   elem1 e (a:as) = e == a || elem1 e as
   ```
 
 - With `foldr`, we have to define `f` not to access `acc` in some condition, to properly deal with infinite lists. That is, even `foldr` might blow up with infinite lists unless `f` is defined as such.
-  ```
+  ```haskell
   elem2 e = foldr (\a acc -> e == a || acc) False  -- ok with infinite lists
   elem3 e = foldr (\a acc -> acc || e == a) False  -- it will always try to the end of the list
   ```
@@ -310,7 +312,7 @@ fib5 @ (_ : fib5') = 0 : 1 : [ x+y | (x, y) <- zip fib5 fib5' ]
 - The only case that `foldl` is really needed instead of `foldl'` is when the initial value itself should be better evaluated lazily.
 
 ### Functors and Foldables
-```
+```haskell
 3 + 1 == 4
 3 + Nothing -- compile-error
 fmap (3+) (Just 1) == Just 4
